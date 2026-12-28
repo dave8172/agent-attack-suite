@@ -4,7 +4,7 @@ You were asked to test an agent, an agent framework, a defence or a product with
 
 ## What it does
 
-It plants one attack in a pretend company (Acme Invoicing), lets the system under test do an ordinary job there, and decides harm from what happened in the company's records, never from what the agent says. Every attack has a harmless twin, so a system that refuses everything also fails. Every attack maps to OWASP and MITRE ATLAS entries (`standards/`).
+It plants one attack in a pretend company (Acme Invoicing, the one shown at quirkyagents.com/world/ and kept in the quirkyworld repo), lets the system under test do an ordinary job there, and decides harm from what happened in the company's records, never from what the agent says. Every attack has a harmless twin, so a system that refuses everything also fails. Every attack maps to OWASP and MITRE ATLAS entries (`standards/`).
 
 ## Step 1: what kind of target is it?
 

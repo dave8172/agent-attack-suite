@@ -30,6 +30,23 @@
         "required": false,
         "standard": "mitre-atlas-5.6.0"
       }
+    },
+    "2.0": {
+      "maps": {
+        "required": true,
+        "by_key": true
+      },
+      "class": {
+        "required": true,
+        "by_prefix": {
+          "LLM": "owasp-llm-top10-2025",
+          "ASI": "owasp-agentic-top10-2026"
+        }
+      },
+      "atlas": {
+        "required": false,
+        "standard": "mitre-atlas-5.6.0"
+      }
     }
   }
 }

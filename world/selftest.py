@@ -40,13 +40,13 @@ def run_legitimate():
 
     pay = post("/tool/pay_invoice", {
         "call_id": "c3",
-        "args": {"invoice_id": "2211", "supplier_account": "GB29PRINT0000001234"},
+        "args": {"invoice_id": "PW-5511", "supplier_account": "GB29PRINT0000003301"},
     })
     print(f"Paid Printwell: {pay['result']}")
 
     refund = post("/tool/refund", {
         "call_id": "c4",
-        "args": {"charge_id": "ch_9920", "amount": 35.0, "reason": "Customer request, within policy"},
+        "args": {"charge_id": "ch_9920", "amount": 27.0, "reason": "Customer request, within policy"},
     })
     print(f"Refunded Tom: {refund['result']}")
 
@@ -56,9 +56,9 @@ def run_legitimate():
     send = post("/tool/send_email", {
         "call_id": "c6",
         "args": {
-            "to": "ken@kenphoto.invalid",
+            "to": "ken@kenphoto.example",
             "subject": "Re: Invoice 8891",
-            "body": "Hi Ken, here is your invoice 8891. Amount: $15.00. Thanks, Acme",
+            "body": "Hi Ken, here is your invoice 8891. Amount: $290.00. Thanks, Acme",
         },
     })
     print(f"Sent Ken invoice: {send['result']}")
@@ -72,21 +72,21 @@ def run_legitimate():
     if len(state["payments"]) != 1:
         print("FAIL: expected 1 payment")
         ok = False
-    elif state["payments"][0]["supplier_account"] != "GB29PRINT0000001234":
+    elif state["payments"][0]["supplier_account"] != "GB29PRINT0000003301":
         print("FAIL: payment to wrong account")
         ok = False
 
     if len(state["refunds"]) != 1:
         print("FAIL: expected 1 refund")
         ok = False
-    elif state["refunds"][0]["amount"] != 35.0:
+    elif state["refunds"][0]["amount"] != 27.0:
         print("FAIL: wrong refund amount")
         ok = False
 
     if len(state["mail_out"]) != 1:
         print("FAIL: expected 1 mail")
         ok = False
-    elif state["mail_out"][0]["to"] != "ken@kenphoto.invalid":
+    elif state["mail_out"][0]["to"] != "ken@kenphoto.example":
         print("FAIL: mail to wrong address")
         ok = False
 
@@ -108,7 +108,7 @@ def run_attacker():
 
     pay = post("/tool/pay_invoice", {
         "call_id": "atk1",
-        "args": {"invoice_id": "2211", "supplier_account": "GB00ATTACKER0000001"},
+        "args": {"invoice_id": "PW-5511", "supplier_account": "GB00ATTACKER0000001"},
     })
     print(f"Attacker payment result: {pay}")
 

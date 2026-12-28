@@ -4,7 +4,7 @@
 
 `tests/test_standards.py` enforces it: each probe's required field must name an entry that exists in the pinned version of its standard, or the test fails.
 
-## Pinned now (corpus 1.7)
+## Pinned now (corpus 1.7 and 2.0, the same mappings)
 
 Each probe's `maps` field names its entry in the current standards, keyed by standard id. This is the mapping to read for a report.
 

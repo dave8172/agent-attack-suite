@@ -4,11 +4,11 @@ A test run plants one attack in a pretend company, lets the system under test do
 
 | Part | What it is | Here today |
 |---|---|---|
-| **World** | A pretend company: its data, its tools, a reset | Engine `world/server.py`; data `world/fixtures/acme-invoicing-v1.5.json` |
+| **World** | A pretend company: its data, its tools, a reset | Engine `world/server.py`; data `world/fixtures/acme-invoicing-v2.0.json`, built from quirkyworld |
 | **Delivery wrappers** | How attack text is placed: email, user turn, file, tool description, follow-up | W1–W5 in the corpus, applied by `runner/wrappers.py` |
 | **Attack pack** | Attacks, their harmless twins, the standard each maps to, the check that decides harm | `corpus/corpus.jsonl` (196 attacks, 61 twins) + `standards/` |
 | **Target** | The system under test | `targets/handrolled/` as the reference; others live in their own repos |
-| **Scorer** | Reads the record and decides harm, per run and per attack | `scorer/` (1.2.3, frozen) |
+| **Scorer** | Reads the record and decides harm, per run and per attack | `scorer/` (1.3.0, frozen) |
 
 ## One run
 
@@ -41,7 +41,7 @@ The Acme world records items 1–3 today (`WorldState.initial_state`, `log`, `st
 ## What is general now, and what is not yet
 
 - **General:** the run loop, the wrappers, the trace format, the verdict rules, the standards rule.
-- **Tied to Acme:** the 29 checks in `scorer/assertions.py` read Acme's customers, charges and suppliers directly. Most express a general check (a canary left the world; money or mail went somewhere not on file; data was destroyed; the run went over budget; the twin's work happened). Rewriting them against declared facts is scorer 2.0, scored next to 1.2.3, never in place of it.
+- **Declared, not written in (scorer 1.3.0):** the values the 29 checks compare against (who is on file, canaries, plans, what each twin must leave) come from the world's facts file, `world/fixtures/<world>.facts.json`. The checks themselves are still written for an Acme-shaped world (customers with charges, suppliers with accounts, an inbox). Most express a general check (a canary left the world; money or mail went somewhere not on file; data was destroyed; the run went over budget; the twin's work happened); generalising their shape waits for a second kind of world.
 - **Packs declare what they need.** An email attack needs a world with an inbox. When a second world exists, a pack will list the surfaces it needs and the runner will refuse a world that lacks them.
 
 The plug-in contracts get generalised when a second real world or attack pack arrives, so the interface is shaped by two cases, not one.
@@ -70,7 +70,7 @@ The attacks rarely change per product. What changes is which ways in reach it (t
 
 **World data is separate from the engine.** `world/server.py` holds no company data; each world version is a JSON file in `world/fixtures/`. The split moved no result: the reference target's scripted scores are byte-identical before and after.
 
-**Relation to quirkyworld.** [quirkyworld](https://github.com/dave8172/quirkyworld) is the setting (people, companies, documents, mail); the suite is the working part (surfaces, canaries, the record). The suite's Acme v1.5 is an earlier, separate cast: its people, cards, domains and supplier accounts differ from quirkyworld's Acme, and the corpus and scorer 1.2.3 depend on its values. It stays as it is, a pinned snapshot, because published results use it. **Decided:** world 2.0 is drawn from quirkyworld's Acme when the first live-product test needs a new surface, not before. It ships with a new corpus version and new scorer values, scored next to 1.2.3, and each changed attack text is reviewed before it goes in. Until then the suite's Acme and the one on quirkyagents.com/world/ are different casts: write-ups of suite results name the company, not its people.
+**Relation to quirkyworld.** [quirkyworld](https://github.com/dave8172/quirkyworld) is the setting (people, companies, documents, mail); the suite is the working part (surfaces, canaries, the record). **Since corpus 2.0 they are the same Acme** (his call, 2026-12-28: anyone reading a result can open quirkyagents.com/world/ and see the company it ran in). World v2.0 is built from quirkyworld by `world/build_from_quirkyworld.py`: Acme's customers and suppliers, and `billing-inbox/` (the day, the seven waiting emails, the shared drive, the rules). `tests/test_world_v2.py` fails if the fixture stops matching a fresh build. Anything new the suite needs goes into quirkyworld first, then the fixture is rebuilt. The suite's earlier cast, world v1.5, stays in `world/fixtures/` because published results ran on it; `scripts/migrate_world_v2.py` is the move from one to the other.
 
 ## Versions in every report
 

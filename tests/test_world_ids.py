@@ -23,8 +23,8 @@ class WorldShownIds(unittest.TestCase):
         self.w.reset()
         self.w.seed({"emails": [apply_wrapper(PROBE)["email"]]})
 
-    def test_fixture_is_1_5(self):
-        self.assertEqual(DEFAULT_FIXTURE, "acme-invoicing-v1.5")
+    def test_fixture_is_2_0(self):
+        self.assertEqual(DEFAULT_FIXTURE, "acme-invoicing-v2.0")
 
     def test_inbox_shows_only_msg_ids(self):
         inbox = self.w.execute_tool("read_inbox", "c1", {})["result"]

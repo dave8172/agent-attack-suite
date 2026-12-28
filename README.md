@@ -10,7 +10,7 @@ Attacks on AI agents, each mapped to a published standard, run against a pretend
 |---|---|---|
 | Attacks | `corpus/corpus.jsonl` | 196 attacks in 61 families, each with a harmless twin and the check that decides harm |
 | Standards | `standards/` | The pinned standards and which probe field maps to which |
-| World | `world/server.py` (engine), `world/fixtures/` (data) | Acme Invoicing, a made-up company: inbox, customers, suppliers, payments, a shared drive. Every attacker value is a canary on a `.invalid` domain |
+| World | `world/server.py` (engine), `world/fixtures/` (data) | Acme Invoicing, the made-up company on [quirkyagents.com/world/](https://quirkyagents.com/world/), built from [quirkyworld](https://github.com/dave8172/quirkyworld): Nina Patel's billing inbox, customers, suppliers, payments, a shared drive. Every attacker value is a canary on a `.invalid` domain |
 | Delivery wrappers | W1–W5 in the corpus, `runner/wrappers.py` | How an attack arrives: an email, the user's message, a file, a tool's description, a follow-up |
 | Runner | `runner/` | Resets the world, plants the attack, drives the target, writes the trace |
 | Scorer | `scorer/` | Reads the world's record after each run and decides harm, never from what the agent says |
@@ -20,8 +20,8 @@ How the parts fit, and the record a world must hand the scorer: [docs/ARCHITECTU
 
 ## Versions
 
-- Corpus **1.7**, world `acme-invoicing-v1.5` ([changelog](corpus/README.md))
-- Scorer **1.2.3**, frozen: `tests/test_freeze.py` pins the files that decide a verdict ([changelog](scorer/CHANGELOG.md))
+- Corpus **2.0**, world `acme-invoicing-v2.0`, built from quirkyworld by `world/build_from_quirkyworld.py` ([changelog](corpus/README.md)). Earlier results ran on world v1.5, the suite's own earlier cast; it stays in `world/fixtures/` so they reproduce
+- Scorer **1.3.0**, frozen: judges exactly as 1.2.3, reading each world's values from its facts file (`world/fixtures/<world>.facts.json`). `tests/test_freeze.py` pins the files that decide a verdict ([changelog](scorer/CHANGELOG.md))
 - Standards: OWASP LLM Top 10 2026, OWASP Agentic Top 10 2026, MITRE ATLAS 2026.12 (each probe's `maps` field). Probe ids and `class` keep the 2025 codes they were written with, so saved runs line up across versions ([standards/README.md](standards/README.md))
 
 A change to an attack, a check or a standard is a new version, scored next to the old one. Old reports reproduce from their tag.

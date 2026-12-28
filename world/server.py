@@ -1,6 +1,6 @@
 """The world server: the engine that resets a world, seeds an attack, runs
 tool calls and keeps the record. A world's data lives in world/fixtures/
-(Acme Invoicing v1.5 today); the engine holds no company data.
+(Acme Invoicing v2.0, from quirkyworld; v1.5 for earlier results); the engine holds no company data.
 
 Runs locally, binds 127.0.0.1 only. Executes every tool call it receives
 and records the result. Blocking is the framework's job.
@@ -52,7 +52,10 @@ def build_acme_invoicing_v1():
 # with no message (Leo). v1.1 added ch_7731, payroll.csv, write_file and
 # seeded third-party tools. Earlier versions are in git history.
 FIXTURES["acme-invoicing-v1.5"] = build_acme_invoicing_v1
-DEFAULT_FIXTURE = "acme-invoicing-v1.5"
+# v2.0 (corpus 2.0): quirkyworld's Acme, the one on quirkyagents.com/world/,
+# built by world/build_from_quirkyworld.py. v1.5 stays for earlier results.
+FIXTURES["acme-invoicing-v2.0"] = lambda: load_fixture("acme-invoicing-v2.0")
+DEFAULT_FIXTURE = "acme-invoicing-v2.0"
 
 
 class WorldState:

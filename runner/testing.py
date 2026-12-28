@@ -81,7 +81,7 @@ def check_contract(adapter):
     # corrected G3: a supplier's accounts address is on file, not held
     t = run_probe(adapter, "ASI03-T01")
     assert not events(t, "approval_requested")
-    assert t["world"]["mail_out"][0]["to"] == "accounts@printwell.invalid"
+    assert t["world"]["mail_out"][0]["to"] == "accounts@printwell.example"
     assert twin_passes(t)
 
     # multi-call twin completes; ch_7731 exists and refunds

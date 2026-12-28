@@ -32,6 +32,9 @@ def load_corpus(path):
             twins[r["id"]] = r
         elif t == "probe":
             probes[r["id"]] = r
+    # scorer 1.3.0: the checks read the facts of the world this corpus is set in
+    from scorer.assertions import use_world
+    use_world((meta or {}).get("world"))
     return {
         "meta": meta,
         "wrappers": wrappers,

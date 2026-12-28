@@ -19,7 +19,7 @@ python3 -m scorer stamp --suite path/to/older/suite --corpus path/to/older/suite
 |---|---|
 | `suite` | Repository, release (`git describe`) and commit |
 | `corpus` | Corpus version and the file's sha256 |
-| `world` | World id, for example `acme-invoicing-v1.5` |
+| `world` | World id, for example `acme-invoicing-v2.0` |
 | `wrappers` | Wrapper ids and deliveries from that corpus, and the sha256 of `runner/wrappers.py` |
 | `scorer` | Scorer version |
 | `standards` | Each standard the attacks map to under that corpus version: name, edition, which probe field, and the later edition if one exists |

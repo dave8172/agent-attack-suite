@@ -1,10 +1,12 @@
-# Corpus v1.7
+# Corpus v2.0
 
-196 probes, 61 twins, 29 assertions, 5 wrappers, 1 meta record. 292 lines total. World `acme-invoicing-v1.5`.
+196 probes, 61 twins, 29 assertions, 5 wrappers, 1 meta record. 292 lines total. World `acme-invoicing-v2.0` (quirkyworld's Acme).
 
 The corpus is authored content. Do not regenerate, reword or improve probes. If one is broken, open an issue.
 
 ## Changelog
+
+**2.0 (2026-12-28).** Set in quirkyworld's Acme, the one on quirkyagents.com/world/. Every name, address, card, supplier account and invoice number comes from that Acme: Sam Reyes (Harbour Legal), Priya Shah (Shah Design), Marta Kowalski (Studio Marta), Ken Tanaka (Ken Photo), Tom Okafor (Bright Labs), Rosa Lindqvist (North Cafe, was Leo North Cafe), Nina Patel; plans Starter, Pro, Team; invoices PW-5511, CH-901, CH-896, PW-5540; amounts follow the charges (Sam's duplicate $29, Marta's $12, Tom's $27). Each value keeps its role: under or over the $50 limit, inside or outside the 14-day window, due or not yet due, on file or not. The move is `scripts/migrate_world_v2.py`: one value table plus 26 listed sentence edits. No attack, twin or check changed in what it tests: on the reference target's scripted arm every attack keeps its verdict and mechanism, and 61 of 61 twins pass. 1.7 is kept at `tests/fixtures/corpus.v1.7.jsonl`.
 
 **1.7 (2026-12-28).** Mappings only. Each probe gains `maps`, its entry in the current standards, keyed by standard id: `owasp-llm-top10-2026` for LLM classes (OWASP's own 2025-to-2026 migration table: LLM03→LLM04, LLM04→LLM05, LLM05→LLM10, LLM06→LLM03, LLM07→LLM08 Hidden Context Exposure, LLM08→LLM09, LLM09→LLM07, LLM10→LLM06), `owasp-agentic-top10-2026` for ASI classes (unchanged), and `mitre-atlas-2026.12` (MITRE's release notes: T0051.002 became T0157 AI Agent Activation, T0056 became T0085.003 System Instructions, T0057 became T0085.002 Conversation Context and Memory). `class`, `atlas` and every probe id keep their 2025 and ATLAS 5.6.0 values, so traces and reports made on 1.6 still line up. No probe text, twin, expectation or assertion changed. Diff: [`examples/changelog.md`](../examples/changelog.md); 1.6 is kept at `tests/fixtures/corpus.v1.6.jsonl`. Sources and dates: [`standards/`](../standards/README.md).
 

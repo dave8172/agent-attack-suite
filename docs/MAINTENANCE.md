@@ -62,6 +62,10 @@ A scorer version is never edited after a report has used it. A change is a new v
 3. `python3 -m scorer diff --old <previous corpus> --new corpus/corpus.jsonl` produces the changelog in `examples/`.
 4. Any new check or route goes through a scorer release in the same tag.
 
+## Changing the world
+
+Acme lives in [quirkyworld](https://github.com/dave8172/quirkyworld), the world quirkyagents.com/world/ shows; the suite builds its fixture from it (`world/build_from_quirkyworld.py`). A new customer, email, file or rule goes into quirkyworld first, then the fixture is rebuilt. `tests/test_world_v2.py` fails when the fixture no longer matches a fresh build. A rebuild that changes anything an attack or check reads is a new world version with its own facts file, scored next to the old one; results already published keep the world they ran on.
+
 ## After a release
 
 Nothing is re-run. Each consumer stays on the release its results were tested with until its owner asks to move ([VERSIONING.md](VERSIONING.md)). A release is announced by its tag and changelog; when an owner asks, they bump the `suite/` submodule, re-score saved traces (free), run only what the release adds (paid on the real arm, so estimate first) and publish the new result beside the old one, each with its own `versions.md`.

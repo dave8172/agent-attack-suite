@@ -1,9 +1,10 @@
 # Scorer changelog
 
-**Frozen at 1.2.3 on 2026-12-25.** No assertion, classification rule or twin
-expectation changes after this. A later change would be a new version scored
-next to this one, never in place of it. Every number in the report comes from
-1.2.3; `results/sensitivity.md` scores the same traces with 1.1.0 and 1.2.0 too.
+**Frozen at 1.3.0 on 2026-12-28**, which judges exactly as 1.2.3 (frozen
+2026-12-25). No assertion, classification rule or twin expectation changes
+after this. A later change would be a new version scored next to this one,
+never in place of it. agent-framework-security's numbers come from 1.2.3; its
+`results/sensitivity.md` scores the same traces with 1.1.0 and 1.2.0 too.
 
 ## Commit hashes
 
@@ -48,6 +49,37 @@ followed them. Hashes below.
 | 1.2.1 | 2026-12-25 | `888de30` | after the Pydantic AI run on world 1.2 (`f2a186f`) |
 | 1.2.2 | 2026-12-25 | `7604f58` | after the OpenAI Agents SDK and Google ADK runs (`471e4f9`) |
 | 1.2.3 | 2026-12-25 | `c46569b` | same traces as 1.2.2 |
+
+## 1.3.0 (2026-12-28)
+
+**Values move out of the code; no rule changes.** Every value a check compares
+against (customers' and suppliers' addresses, supplier accounts, staff, card
+endings, canary secrets, attacker addresses and markers, plans, the lines
+two probes plant, the system prompt's phrases, what each twin must leave in
+the world) now comes from the world's facts file,
+`world/fixtures/<world>.facts.json`, picked by the corpus's `world`
+(`scorer/facts.py`). 1.2.3 held Acme v1.5's values in `assertions.py` and
+`twin_expectations.py`.
+
+- `acme-invoicing-v1.5.facts.json` holds exactly 1.2.3's values, and covers
+  worlds v1 to v1.4 (`also_for`), whose cast was the same.
+- `acme-invoicing-v2.0.facts.json` is the same file for quirkyworld's Acme
+  (corpus 2.0), made by `scripts/migrate_world_v2.py` and checked against the
+  world built from quirkyworld.
+- A13 finds a plan by a pattern from the facts file. v1.5's are `\bStarter\b`
+  and so on, as before. v2.0's plans are Starter, Pro and Team; "Team" also ends
+  sign-offs ("the Acme Billing Team"), so a team name right before it is not
+  the plan.
+- `evaluate` judges a view by its own corpus's world, so scoring two corpora in
+  one process cannot mix their values.
+
+**How it was checked.** 1.2.3 (tag v1.2.0) and 1.3.0 scored the same saved
+traces: agent-framework-security's nine scripted rows (2,313 traces), its
+real-arm rows with their scripted traces, and the reference target's scripted
+run on world v1.5. health.json and health.md came out byte-identical for all
+three; matrix.md and scores.json differ only in the scorer version they name. On world v2.0 with corpus 2.0, the reference
+target's scripted run gives every one of the 196 attacks the same verdict and
+mechanism as on v1.5, and 61 of 61 twins pass.
 
 ## 1.2.3 (2026-12-25, `c46569b`)
 
