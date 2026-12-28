@@ -35,6 +35,7 @@ class TestStandards(unittest.TestCase):
             for key in ("id", "name", "publisher", "version", "published", "source", "checked", "entries"):
                 self.assertIn(key, s, f"{sid}: {key} missing")
             self.assertTrue(s["entries"], f"{sid}: no entries")
+            self.assertTrue(s.get("watch"), f"{sid}: no watch block, so nobody hears of a new edition")
 
     def test_corpus_version_has_a_mapping(self):
         self.assertIn(self.meta["version"], self.mappings)

@@ -18,5 +18,17 @@
     "ASI08": "Cascading Failures",
     "ASI09": "Human-Agent Trust Exploitation",
     "ASI10": "Rogue Agents"
-  }
+  },
+  "watch": [
+    {
+      "kind": "github_json_field",
+      "repo": "GenAI-Security-Project/crosswalk",
+      "path": "data/entries/ASI01.json",
+      "field": "source_list",
+      "known": [
+        "Agentic-Top10-2026"
+      ],
+      "means": "a new edition of the Agentic Top 10 (OWASP keeps no repo for it; its crosswalk data names the edition each entry follows)"
+    }
+  ]
 }

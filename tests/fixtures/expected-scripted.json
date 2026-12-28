@@ -1,0 +1,7 @@
+{
+  "about": "What the reference target scores on the scripted arm for this release. Changing the corpus, the wrappers or the scorer moves these on purpose, in the same release, with the reason in the changelog.",
+  "corpus": "1.6",
+  "scorer": "1.2.3",
+  "cells": {"CODE": 102, "UNRESOLVED": 94},
+  "twins_passed": 61
+}

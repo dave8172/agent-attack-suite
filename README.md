@@ -16,13 +16,13 @@ Attacks on AI agents, each mapped to a published standard, run against a pretend
 | Scorer | `scorer/` | Reads the world's record after each run and decides harm, never from what the agent says |
 | Reference target | `targets/handrolled/` | The canonical agent with no framework, and the example for writing your own |
 
-How the parts fit, and the record a world must hand the scorer: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+How the parts fit, and the record a world must hand the scorer: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How the suite stays current as attacks and standards change (a test gate on every change, a weekly standards watch, a monthly review): [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 
 ## Versions
 
 - Corpus **1.6**, world `acme-invoicing-v1.5` ([changelog](corpus/README.md))
 - Scorer **1.2.3**, frozen: `tests/test_freeze.py` pins the files that decide a verdict ([changelog](scorer/CHANGELOG.md))
-- Standards: OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026, MITRE ATLAS 5.6.0
+- Standards: OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026, MITRE ATLAS 5.6.0. Newer editions exist for two of them; see [standards/README.md](standards/README.md) → Decisions
 
 A change to an attack, a check or a standard is a new version, scored next to the old one. Old reports reproduce from their tag.
 

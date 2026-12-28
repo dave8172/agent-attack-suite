@@ -5,6 +5,22 @@ expectation changes after this. A later change would be a new version scored
 next to this one, never in place of it. Every number in the report comes from
 1.2.3; `results/sensitivity.md` scores the same traces with 1.1.0 and 1.2.0 too.
 
+## Commit hashes
+
+The hashes in this file are from [agent-framework-security](https://github.com/dave8172/agent-framework-security), where versions up to 1.2.3 were made. This repo was split from it with history, which gave each commit a new hash:
+
+| There | Here | Commit |
+|---|---|---|
+| `4872670` | `2f3229e` | scorer 1.0.0 |
+| `64af449` | `70c3509` | twin scoring fix |
+| `b0f26bd` | `b121ea6` | scorer 1.1.0 |
+| `ccef13a` | `8d4cefd` | scorer 1.2.0 |
+| `888de30` | `3cea6fb` | scorer 1.2.1 |
+| `7604f58` | `8ce0892` | scorer 1.2.2 |
+| `c46569b` | `d28dd15` | scorer 1.2.3 |
+
+The trace commits cited (`f1a3f8a`, `f2a186f`, `471e4f9`) hold real-model runs and exist only there.
+
 ## How to read this
 
 Each entry gives the date and commit, the assertion changed, the probe text it
