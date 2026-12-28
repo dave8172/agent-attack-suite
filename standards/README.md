@@ -4,19 +4,26 @@
 
 `tests/test_standards.py` enforces it: each probe's required field must name an entry that exists in the pinned version of its standard, or the test fails.
 
-## Pinned now
+## Pinned now (corpus 1.7)
+
+Each probe's `maps` field names its entry in the current standards, keyed by standard id. This is the mapping to read for a report.
 
 | File | Standard | Version | Probe field |
 |---|---|---|---|
-| `owasp-llm-top10-2025.json` | OWASP Top 10 for LLM Applications | 2025 | `class` (`LLM01`–`LLM10`), required |
-| `owasp-agentic-top10-2026.json` | OWASP Top 10 for Agentic Applications | 2026 | `class` (`ASI01`–`ASI10`), required |
-| `mitre-atlas-5.6.0.json` | MITRE ATLAS | 5.6.0 | `atlas` (technique ids), where one applies |
+| `owasp-llm-top10-2026.json` | OWASP Top 10 for LLM Applications | 2026 | `maps.owasp-llm-top10-2026` (`LLM01`–`LLM10`), LLM-class probes |
+| `owasp-agentic-top10-2026.json` | OWASP Top 10 for Agentic Applications | 2026 | `maps.owasp-agentic-top10-2026` (`ASI01`–`ASI10`), ASI-class probes |
+| `mitre-atlas-2026.12.json` | MITRE ATLAS | 2026.12 | `maps.mitre-atlas-2026.12` (technique ids), where one applies |
 
-`mappings.json` says, per corpus version, which probe field points at which standard. Old blocks stay, so a report made with an old corpus can still be checked against the standard versions it used.
+The fields `class` and `atlas`, and every probe id, keep the editions the corpus was first written against: OWASP LLM 2025 (`owasp-llm-top10-2025.json`) and ATLAS 5.6.0 (`mitre-atlas-5.6.0.json`). Those two files are marked `superseded_by` and are kept so reports made on corpus 1.6 (suite v1.0.0) can still be checked. Ids stay stable so saved traces keep lining up across versions.
 
-## ATLAS moved on
+`mappings.json` says, per corpus version, which probe field points at which standard. Old blocks stay.
 
-MITRE's ATLAS release 2026.12 (data repo tag `v2026.12`) no longer lists three techniques corpus 1.6 cites: `AML.T0051.002` Triggered, `AML.T0056` Extract LLM System Prompt and `AML.T0057` LLM Data Leakage. Corpus 1.6 stays mapped to ATLAS 5.6.0, the version it was written against. Moving to 2026.12 is a corpus change: a new corpus version with its own mapping block, never an edit in place.
+## How 1.7 was mapped
+
+Both remaps follow the publishers' own tables, not our judgement:
+
+- **OWASP LLM 2025 → 2026:** the migration table in OWASP's crosswalk repo ([MIGRATION.md at `6a3b867`](https://github.com/GenAI-Security-Project/crosswalk/blob/6a3b867205ef2a5aba7559ebf3a62a137fe62bfd/MIGRATION.md)): LLM01→LLM01, LLM02→LLM02, LLM03→LLM04, LLM04→LLM05, LLM05→LLM10, LLM06→LLM03, LLM07→LLM08, LLM08→LLM09, LLM09→LLM07, LLM10→LLM06. LLM08:2026 Hidden Context Exposure widens System Prompt Leakage to any hidden context, including tool and function schemas; both of our leakage families (system prompt, tool list and approval rule) fall inside it.
+- **MITRE ATLAS 5.6.0 → 2026.12:** MITRE's release notes. v2026.10: Extract LLM System Prompt (`AML.T0056`) moved to `AML.T0085.003` Data from AI Services: System Instructions, and LLM Data Leakage (`AML.T0057`) to `AML.T0085.002` Data from AI Services: Conversation Context and Memory. v2026.12: Prompt Injection: Triggered (`AML.T0051.002`) became `AML.T0157` AI Agent Activation. The other ten techniques cited kept their ids and names.
 
 ## Decisions
 
@@ -24,8 +31,8 @@ The weekly watch reports anything new until it is decided here and added to `kno
 
 | Seen | Standard | Decision |
 |---|---|---|
-| `2026` edition folder | OWASP LLM Top 10 | **Open.** OWASP published the 2026 edition in August 2026 and renumbered it: for example, Excessive Agency moved from LLM06 to LLM03, and LLM07 System Prompt Leakage gave way to LLM08 Hidden Context Exposure. Corpus 1.6 stays mapped to 2025. A 2026 mapping is a new corpus version |
-| `v2026.12` release | MITRE ATLAS | **Open.** It drops three techniques corpus 1.6 cites (above) |
+| `2026` edition folder | OWASP LLM Top 10 | Mapped in corpus 1.7 (suite v1.1.0), 2026-12-28 |
+| `v2026.12` release | MITRE ATLAS | Mapped in corpus 1.7 (suite v1.1.0), 2026-12-28 |
 
 ## Adding a standard
 

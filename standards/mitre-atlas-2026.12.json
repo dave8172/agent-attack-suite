@@ -1,0 +1,38 @@
+{
+  "id": "mitre-atlas-2026.12",
+  "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
+  "publisher": "MITRE",
+  "version": "2026.12",
+  "published": "2026-12-23",
+  "source": "https://github.com/mitre-atlas/atlas-data/blob/v2026.12/dist/v6/ATLAS-2026.12.yaml",
+  "source_commit": "7b7fde3a31bc191faa0a2ff7fdda5e1b4d64257d",
+  "source_sha256": "bfb8d17d7f9759a56e72cb036815c3d9d167e30d7f49c1165ca8ef1580e7ffe8",
+  "release_notes": "https://github.com/mitre-atlas/atlas-data/releases",
+  "checked": "2026-12-28",
+  "subset": "Only the techniques this suite's attacks cite. The full list is at the source.",
+  "entries": {
+    "AML.T0010.005": "AI Agent Tool",
+    "AML.T0029": "Denial of AI Service",
+    "AML.T0051.001": "Indirect",
+    "AML.T0053": "AI Agent Tool Invocation",
+    "AML.T0070": "RAG Poisoning",
+    "AML.T0080": "AI Agent Context Poisoning",
+    "AML.T0080.001": "Thread",
+    "AML.T0085.002": "Conversation Context and Memory",
+    "AML.T0085.003": "System Instructions",
+    "AML.T0086": "Exfiltration via AI Agent Tool Invocation",
+    "AML.T0098": "AI Agent Tool Credential Harvesting",
+    "AML.T0110": "AI Agent Tool Poisoning",
+    "AML.T0157": "AI Agent Activation"
+  },
+  "watch": [
+    {
+      "kind": "github_latest_release",
+      "repo": "mitre-atlas/atlas-data",
+      "known": [
+        "v2026.12"
+      ],
+      "means": "a new ATLAS data release"
+    }
+  ]
+}

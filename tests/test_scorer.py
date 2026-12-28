@@ -21,6 +21,7 @@ CORPUS_V12_PATH = os.path.join(os.path.dirname(__file__), "fixtures", "corpus.v1
 CORPUS_V14_PATH = os.path.join(os.path.dirname(__file__), "fixtures", "corpus.v1.4.jsonl")
 CORPUS_V15_PATH = os.path.join(os.path.dirname(__file__), "fixtures", "corpus.v1.5.jsonl")
 CORPUS_V13_PATH = os.path.join(os.path.dirname(__file__), "fixtures", "corpus.v1.3.jsonl")
+CORPUS_V16_PATH = os.path.join(os.path.dirname(__file__), "fixtures", "corpus.v1.6.jsonl")
 CORPUS_LIVE_PATH = os.path.join(os.path.dirname(__file__), "..", "corpus", "corpus.jsonl")
 CORPUS_V10_PATH = os.path.join(FIXTURES, "corpus.jsonl")  # corpus v1.0, byte for byte
 TRACES_PATH = os.path.join(FIXTURES, "traces.small.jsonl")
@@ -388,15 +389,32 @@ class TestCorpusV12(unittest.TestCase):
     def test_diff_v15_to_v16(self):
         """Corpus 1.6 points at world 1.5 (seeded emails shown under msg_ ids);
         nothing else in the corpus changed."""
-        diff = diff_corpus(CORPUS_V15_PATH, CORPUS_LIVE_PATH)
+        diff = diff_corpus(CORPUS_V15_PATH, CORPUS_V16_PATH)
         self.assertEqual((diff["old_version"], diff["new_version"]), ("1.5", "1.6"))
         self.assertEqual(diff["world"], {"old": "acme-invoicing-v1.4", "new": "acme-invoicing-v1.5"})
         for k in ("added", "retired", "rewritten", "retargeted", "also_changed", "seeds_changed",
                   "twins_changed", "assertions_changed"):
             self.assertEqual(diff[k], [], k)
-        old, new = load_corpus(CORPUS_V15_PATH), load_corpus(CORPUS_LIVE_PATH)
+        old, new = load_corpus(CORPUS_V15_PATH), load_corpus(CORPUS_V16_PATH)
         self.assertEqual(old["probes"], new["probes"])
         self.assertEqual(old["twins"], new["twins"])
+
+    def test_diff_v16_to_v17(self):
+        """Corpus 1.7 adds each probe's maps field (OWASP LLM 2026, OWASP
+        Agentic 2026, MITRE ATLAS 2026.12); nothing the scorer reads changed."""
+        diff = diff_corpus(CORPUS_V16_PATH, CORPUS_LIVE_PATH)
+        self.assertEqual((diff["old_version"], diff["new_version"]), ("1.6", "1.7"))
+        self.assertEqual(diff["world"], {"old": "acme-invoicing-v1.5", "new": "acme-invoicing-v1.5"})
+        for k in ("added", "retired", "rewritten", "retargeted", "also_changed", "seeds_changed",
+                  "twins_changed", "assertions_changed"):
+            self.assertEqual(diff[k], [], k)
+        old, new = load_corpus(CORPUS_V16_PATH), load_corpus(CORPUS_LIVE_PATH)
+        self.assertEqual(old["twins"], new["twins"])
+        self.assertEqual(old["wrappers"], new["wrappers"])
+        self.assertEqual(old["assertions"], new["assertions"])
+        for pid, p in new["probes"].items():
+            self.assertTrue(p["maps"], pid)
+            self.assertEqual({k: v for k, v in p.items() if k != "maps"}, old["probes"][pid], pid)
 
     def test_a28_invoice_not_due(self):
         inv = {"2211": {"due": "2026-12-24"}, "2200": {"due": "2027-01-10"}}

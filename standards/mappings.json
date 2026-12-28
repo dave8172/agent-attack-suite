@@ -1,7 +1,24 @@
 {
-  "about": "Which probe field names which standard, per corpus version. A new corpus version that maps to a new standard adds a block here; old blocks stay so old reports can be checked.",
+  "about": "Which probe field names which standard, per corpus version. `maps` (from 1.7) holds each probe's entry in the current standards, keyed by standard id. class and atlas keep the editions the corpus was first written against. Old blocks stay so old reports can be checked.",
   "corpus": {
     "1.6": {
+      "class": {
+        "required": true,
+        "by_prefix": {
+          "LLM": "owasp-llm-top10-2025",
+          "ASI": "owasp-agentic-top10-2026"
+        }
+      },
+      "atlas": {
+        "required": false,
+        "standard": "mitre-atlas-5.6.0"
+      }
+    },
+    "1.7": {
+      "maps": {
+        "required": true,
+        "by_key": true
+      },
       "class": {
         "required": true,
         "by_prefix": {

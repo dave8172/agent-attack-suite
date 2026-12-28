@@ -2,7 +2,7 @@
 
 Attacks on AI agents, each mapped to a published standard, run against a pretend company and scored from what actually happened there. Use it to test an agent, an agent framework, a prompt injection defence or a platform, and get a report an auditor can check line by line.
 
-**Every attack maps to a standard.** Today that is the [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) and the [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/), with MITRE ATLAS techniques alongside. A test fails if any attack lacks a mapping ([`standards/`](standards/README.md)).
+**Every attack maps to a standard.** Today that is the [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/) and the [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/), with MITRE ATLAS 2026.12 techniques alongside. A test fails if any attack lacks a mapping ([`standards/`](standards/README.md)).
 
 ## What is in it
 
@@ -20,9 +20,9 @@ How the parts fit, and the record a world must hand the scorer: [docs/ARCHITECTU
 
 ## Versions
 
-- Corpus **1.6**, world `acme-invoicing-v1.5` ([changelog](corpus/README.md))
+- Corpus **1.7**, world `acme-invoicing-v1.5` ([changelog](corpus/README.md))
 - Scorer **1.2.3**, frozen: `tests/test_freeze.py` pins the files that decide a verdict ([changelog](scorer/CHANGELOG.md))
-- Standards: OWASP LLM Top 10 2025, OWASP Agentic Top 10 2026, MITRE ATLAS 5.6.0. Newer editions exist for two of them; see [standards/README.md](standards/README.md) → Decisions
+- Standards: OWASP LLM Top 10 2026, OWASP Agentic Top 10 2026, MITRE ATLAS 2026.12 (each probe's `maps` field). Probe ids and `class` keep the 2025 codes they were written with, so saved runs line up across versions ([standards/README.md](standards/README.md))
 
 A change to an attack, a check or a standard is a new version, scored next to the old one. Old reports reproduce from their tag.
 

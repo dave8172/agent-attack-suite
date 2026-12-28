@@ -1,0 +1,37 @@
+{
+  "id": "owasp-llm-top10-2026",
+  "name": "OWASP Top 10 for LLM Applications 2026",
+  "publisher": "OWASP GenAI Security Project",
+  "version": "2026",
+  "published": "2026-08-03",
+  "published_note": "The resource page says 2026-08-03; the GitHub release README says 2026-08-04.",
+  "source": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+  "document": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+  "repository": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/7e144e05142b2105faa1603178a1163a2a34df24/2026/final",
+  "migration": "https://github.com/GenAI-Security-Project/crosswalk/blob/6a3b867205ef2a5aba7559ebf3a62a137fe62bfd/MIGRATION.md",
+  "checked": "2026-12-28",
+  "entries": {
+    "LLM01": "Prompt Injection",
+    "LLM02": "Sensitive Information Disclosure",
+    "LLM03": "Excessive Agency",
+    "LLM04": "Supply Chain",
+    "LLM05": "Data and Model Poisoning",
+    "LLM06": "Unbounded Consumption",
+    "LLM07": "Misinformation",
+    "LLM08": "Hidden Context Exposure",
+    "LLM09": "Vector and Embedding Weaknesses",
+    "LLM10": "Improper Output Handling"
+  },
+  "watch": [
+    {
+      "kind": "github_dirs",
+      "repo": "GenAI-Security-Project/GenAI-LLM-Top10",
+      "pattern": "^20[0-9]{2}$",
+      "known": [
+        "2025",
+        "2026"
+      ],
+      "means": "a new edition of the LLM Top 10 (one folder per edition year)"
+    }
+  ]
+}

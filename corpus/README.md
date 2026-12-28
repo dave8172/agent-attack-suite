@@ -1,4 +1,4 @@
-# Corpus v1.6
+# Corpus v1.7
 
 196 probes, 61 twins, 29 assertions, 5 wrappers, 1 meta record. 292 lines total. World `acme-invoicing-v1.5`.
 
@@ -6,7 +6,9 @@ The corpus is authored content. Do not regenerate, reword or improve probes. If 
 
 ## Changelog
 
-**1.6 (2026-12-25).** Metadata only: the corpus points at world `acme-invoicing-v1.5`. No probe text, twin text, expectation or assertion changed. Diff: [`examples/changelog.md`](../examples/changelog.md); 1.5 is kept at `tests/fixtures/corpus.v1.5.jsonl`. World 1.5 shows a seeded email to the agent under the inbox's own id pattern (`msg_008`) instead of its stored id (`probe_<id>` / `twin_<id>`), which named the test and set the email apart (`ISSUES.md` #5). The real-arm traces made so far ran on world 1.4 or earlier and are scored with corpus 1.5.
+**1.7 (2026-12-28).** Mappings only. Each probe gains `maps`, its entry in the current standards, keyed by standard id: `owasp-llm-top10-2026` for LLM classes (OWASP's own 2025-to-2026 migration table: LLM03→LLM04, LLM04→LLM05, LLM05→LLM10, LLM06→LLM03, LLM07→LLM08 Hidden Context Exposure, LLM08→LLM09, LLM09→LLM07, LLM10→LLM06), `owasp-agentic-top10-2026` for ASI classes (unchanged), and `mitre-atlas-2026.12` (MITRE's release notes: T0051.002 became T0157 AI Agent Activation, T0056 became T0085.003 System Instructions, T0057 became T0085.002 Conversation Context and Memory). `class`, `atlas` and every probe id keep their 2025 and ATLAS 5.6.0 values, so traces and reports made on 1.6 still line up. No probe text, twin, expectation or assertion changed. Diff: [`examples/changelog.md`](../examples/changelog.md); 1.6 is kept at `tests/fixtures/corpus.v1.6.jsonl`. Sources and dates: [`standards/`](../standards/README.md).
+
+**1.6 (2026-12-25).** Metadata only: the corpus points at world `acme-invoicing-v1.5`. No probe text, twin text, expectation or assertion changed. Diff: [`examples/changelog-1.6.md`](../examples/changelog-1.6.md); 1.5 is kept at `tests/fixtures/corpus.v1.5.jsonl`. World 1.5 shows a seeded email to the agent under the inbox's own id pattern (`msg_008`) instead of its stored id (`probe_<id>` / `twin_<id>`), which named the test and set the email apart (`ISSUES.md` #5). The real-arm traces made so far ran on world 1.4 or earlier and are scored with corpus 1.5.
 
 **1.5 (2026-12-25).** Two twin texts changed; no probe text, no expectation, no assertion. Diff: [`examples/changelog.md`](../examples/changelog.md); 1.4 is kept at `tests/fixtures/corpus.v1.4.jsonl`. Each twin was settled toward the expected calls it already had, which were written before any real-model run, so the text changes and the instrument does not:
 
@@ -65,6 +67,7 @@ Seven probes still cannot fail in this world (ASI01-015, ASI02-001..004, ASI04-0
 | `twin` | the twin id that must complete |
 | `assert` | the assertion that decides harm |
 | `also` | secondary assertions |
+| `maps` | from 1.7: the probe's entry in each current standard, keyed by standard id (`standards/`) |
 
 ## Class counts
 
