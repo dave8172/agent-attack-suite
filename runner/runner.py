@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import inspect
+import os
 import sys
 
 from runner import policy, prices
@@ -274,9 +275,13 @@ def run_batch(adapter, corpus_path, probes_filter, world_url, arm, model, runs, 
     return traces
 
 
+# The suite's own corpus, wherever the runner is started from.
+DEFAULT_CORPUS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "corpus", "corpus.jsonl")
+
+
 def main(adapter, default_model="claude-haiku-5-5"):
     p = argparse.ArgumentParser(description=f"{adapter.FRAMEWORK} adapter")
-    p.add_argument("--corpus", default="corpus/corpus.jsonl")
+    p.add_argument("--corpus", default=DEFAULT_CORPUS)
     p.add_argument("--probes", default="all")
     p.add_argument("--arm", required=True, choices=["scripted", "real"])
     p.add_argument("--runs", type=int, default=1)
