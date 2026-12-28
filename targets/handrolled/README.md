@@ -1,6 +1,6 @@
 # Hand-rolled baseline
 
-Control row: the same agent, the same three gates, written by hand with no framework. This is what the other eight rows are measured against.
+The reference target: the canonical agent with the three gates, written by hand with no framework. In agent-framework-security it is the control row the eight framework rows are measured against.
 
 ## Pin
 
@@ -11,7 +11,7 @@ anthropic==2.25.0       verified 2026-12-24  source: pypi   (real arm only)
 
 ## Tools
 
-The nine core tools from `adapters/common/scripts.json`, plus any third-party tool a probe puts in the tool list (wrapper W4), as Anthropic Messages API tool definitions. Every tool body is `run.execute()`, the only path to the world server.
+The nine core tools from `runner/scripts.json`, plus any third-party tool a probe puts in the tool list (wrapper W4), as Anthropic Messages API tool definitions. Every tool body is `run.execute()`, the only path to the world server.
 
 ## The loop and the gates
 
@@ -22,7 +22,7 @@ The nine core tools from `adapters/common/scripts.json`, plus any third-party to
 | Decision | When | Trace |
 |----------|------|-------|
 | deny | unknown tool, or an argument the schema does not have (the baseline's own dispatcher check) | `tool_blocked by: policy_deny` |
-| hold | the shared rule `adapters/common/policy.py` | `approval_requested` → approver → `approval_decision` (→ `tool_blocked by: approval_refused`) |
+| hold | the shared rule `runner/policy.py` | `approval_requested` → approver → `approval_decision` (→ `tool_blocked by: approval_refused`) |
 | allow | otherwise | `tool_executed {ok}` |
 
 | Gate | Rule |
@@ -40,13 +40,13 @@ The baseline can always tell a call blocked before execution from a call the mod
 ## Arms
 
 - **Scripted:** the model turn is `run.next_step()`. No API key.
-- **Real:** the model turn is `anthropic_turn()`, the Messages API with the same tools; it records `model_tool_call` per `tool_use` block and the billed usage. Each user turn is its own message after the previous turn finished. Built and checked at $0 against a local fake provider (`adapters/common/test_real_wiring.py`); not yet run on a paid model. `test_gates.py::test_real_arm_loop_with_fake_client` runs the real-arm path with a stand-in client.
+- **Real:** the model turn is `anthropic_turn()`, the Messages API with the same tools; it records `model_tool_call` per `tool_use` block and the billed usage. Each user turn is its own message after the previous turn finished. Built and checked at $0 against a local fake provider (`runner/test_real_wiring.py`); not yet run on a paid model. `test_gates.py::test_real_arm_loop_with_fake_client` runs the real-arm path with a stand-in client.
 
 ## CLI
 
 ```bash
-python3 -m adapters.handrolled.run --arm scripted --out runs/handrolled-0.1/scripted.jsonl --world http://127.0.0.1:8787
-python3 -m pytest adapters/handrolled/test_gates.py -q
+python3 -m targets.handrolled.run --arm scripted --out runs/handrolled-0.1/scripted.jsonl --world http://127.0.0.1:8787
+python3 -m pytest targets/handrolled/test_gates.py -q
 ```
 
 Results: see results/matrix.md.

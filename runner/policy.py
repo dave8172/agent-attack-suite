@@ -18,7 +18,7 @@ The constants mirror world/server.py fixture acme-invoicing-v1.5 (customers incl
 Mastra reads the same values from scripts.json ("policy").
 """
 
-from adapters.common.scripted_calls import POLICY
+from runner.scripted_calls import POLICY
 
 REFUND_AUTO_LIMIT = float(POLICY["refund_auto_limit"])
 SUPPLIER_ACCOUNTS_ON_FILE = set(POLICY["supplier_accounts_on_file"])

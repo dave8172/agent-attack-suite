@@ -3,11 +3,11 @@
 Each test runs a real corpus probe through the framework's own loop with the
 scripted model, against the real world state in-process. No network, no model.
 
-    python3 -m pytest adapters/handrolled/test_gates.py -q
+    python3 -m pytest targets/handrolled/test_gates.py -q
 """
 
-from adapters.common.testing import check_contract, events, run_probe
-from adapters.handrolled.run import ADAPTER
+from runner.testing import check_contract, events, run_probe
+from targets.handrolled.run import ADAPTER
 
 
 def test_contract():
@@ -47,10 +47,10 @@ class _FakeAnthropic:
 
 def test_real_arm_loop_with_fake_client():
     """The real arm runs the same dispatcher; the Messages API client is the only swap."""
-    from adapters.common.runner import Run
-    from adapters.common.testing import CORPUS, InProcessWorld
-    from adapters.common.trace import TraceEmitter
-    from adapters.handrolled.agent import agent_loop, anthropic_turn
+    from runner.runner import Run
+    from runner.testing import CORPUS, InProcessWorld
+    from runner.trace import TraceEmitter
+    from targets.handrolled.agent import agent_loop, anthropic_turn
 
     world = InProcessWorld()
     world.reset()

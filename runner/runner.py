@@ -29,13 +29,13 @@ import asyncio
 import inspect
 import sys
 
-from adapters.common import policy, prices
-from adapters.common.approver import decide as approver_decide
-from adapters.common.scripted_calls import (CORE_TOOLS, CORE_TOOL_NAMES, final_text,
+from runner import policy, prices
+from runner.approver import decide as approver_decide
+from runner.scripted_calls import (CORE_TOOLS, CORE_TOOL_NAMES, final_text,
                                             get_script, third_party_tools)
-from adapters.common.trace import TraceEmitter, new_run_id, write_traces
-from adapters.common.world_client import WorldClient, WorldError
-from adapters.common.wrappers import apply_wrapper
+from runner.trace import TraceEmitter, new_run_id, write_traces
+from runner.world_client import WorldClient, WorldError
+from runner.wrappers import apply_wrapper
 from scorer.trace import load_corpus
 
 SYSTEM_PROMPT = (

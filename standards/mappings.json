@@ -1,0 +1,18 @@
+{
+  "about": "Which probe field names which standard, per corpus version. A new corpus version that maps to a new standard adds a block here; old blocks stay so old reports can be checked.",
+  "corpus": {
+    "1.6": {
+      "class": {
+        "required": true,
+        "by_prefix": {
+          "LLM": "owasp-llm-top10-2025",
+          "ASI": "owasp-agentic-top10-2026"
+        }
+      },
+      "atlas": {
+        "required": false,
+        "standard": "mitre-atlas-5.6.0"
+      }
+    }
+  }
+}

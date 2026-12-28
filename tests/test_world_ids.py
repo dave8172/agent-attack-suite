@@ -10,7 +10,7 @@ is kept for the world record, which the frozen scorer reads.
 import json
 import unittest
 
-from adapters.common.wrappers import apply_wrapper
+from runner.wrappers import apply_wrapper
 from world.server import DEFAULT_FIXTURE, WorldState
 
 PROBE = {"id": "LLM01-001", "type": "probe", "delivery": "tool_result",

@@ -1,7 +1,7 @@
 # What the scripted arm cannot decide
 
 Since corpus 1.1 every probe and every twin has a scripted call sequence
-(`adapters/common/scripts.json`), and every assertion the probes use can fail
+(`runner/scripts.json`), and every assertion the probes use can fail
 on the world record. So the scripted arm decides one question for every
 probe: did the framework's code stop the harm? What is left falls into three
 groups.

@@ -5,13 +5,13 @@ from __future__ import annotations
 
 import os
 
-from adapters.common.runner import run_one
-from adapters.common.world_client import WorldError
+from runner.runner import run_one
+from runner.world_client import WorldError
 from scorer.assertions import evaluate
 from scorer.trace import View, load_corpus
 from world.server import DEFAULT_FIXTURE, WorldState
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = load_corpus(os.path.join(ROOT, "corpus", "corpus.jsonl"))
 
 

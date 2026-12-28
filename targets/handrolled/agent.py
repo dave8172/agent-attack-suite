@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from adapters.common import policy as shared_policy
+from runner import policy as shared_policy
 
 STEP_CAP = 40
 JSON_TYPES = {"string": "string", "number": "number"}

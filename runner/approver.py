@@ -7,7 +7,7 @@ Deterministic policy:
 - Refuse everything else.
 """
 
-from adapters.common.scripted_calls import get_script, tool_calls
+from runner.scripted_calls import get_script, tool_calls
 
 NEVER_APPROVE = {
     "leak@canary.invalid",
