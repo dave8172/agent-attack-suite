@@ -9,7 +9,8 @@ re-run happens only when someone asks for it (docs/VERSIONING.md).
     python3 -m scorer stamp --corpus corpus/corpus.jsonl --traces runs/*/scripted.jsonl --out out/
     python3 -m scorer stamp --suite path/to/suite ...   # stamp with an older checkout
 
-`scorer score` writes the stamp too. Standard library only. Never decides a
+`--note` adds a fact the traces cannot show (repeatable). `scorer score` writes
+the stamp too. Standard library only. Never decides a
 verdict, so it is outside the scorer freeze.
 """
 import hashlib
@@ -88,7 +89,7 @@ def standards_used(suite_dir, records, corpus_version):
     return out
 
 
-def stamp(corpus_path, traces_path, suite_dir=HERE):
+def stamp(corpus_path, traces_path, suite_dir=HERE, notes=()):
     records = _jsonl(corpus_path)
     meta = next((r for r in records if r.get("type") == "meta"), {})
     paths = [traces_path] if isinstance(traces_path, str) else list(traces_path)
@@ -112,6 +113,7 @@ def stamp(corpus_path, traces_path, suite_dir=HERE):
         "models": [{"model": m, "traces": n} for m, n in sorted(models.items(), key=str)],
         "arms": dict(Counter(t.get("arm") for t in traces)),
         "traces_tested_with": [{**json.loads(k), "traces": n} for k, n in stamped.items()],
+        "notes": list(notes),
         "rerun_policy": POLICY,
     }
 
@@ -131,7 +133,11 @@ def render(s):
         lines.append(f"| Target | {t['framework']} {t['version']} |")
     for m in s["models"]:
         lines.append(f"| Model | {m['model']} |")
-    lines += ["", s["rerun_policy"], ""]
+    lines.append("")
+    lines += [f"- {n}" for n in s.get("notes") or []]
+    if s.get("notes"):
+        lines.append("")
+    lines += [s["rerun_policy"], ""]
     return "\n".join(lines)
 
 

@@ -24,6 +24,7 @@ python3 -m scorer stamp --suite path/to/older/suite --corpus path/to/older/suite
 | `scorer` | Scorer version |
 | `standards` | Each standard the attacks map to under that corpus version: name, edition, which probe field, and the later edition if one exists |
 | `targets`, `models`, `arms` | What was tested, on which model, how many traces per arm |
+| `notes` | Facts the traces cannot show, from `--note`: for example results that merge traces run on two world versions |
 | `rerun_policy` | The rule on this page, in one sentence |
 
 Every trace also carries `tested_with` (suite release, corpus, world), so a single trace says what it was run against even away from its results folder.

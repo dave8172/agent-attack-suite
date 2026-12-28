@@ -28,7 +28,7 @@ def test_every_trace_carries_its_versions(tmp_path):
 
 def test_stamp_records_every_part(tmp_path):
     _, path = _traces(tmp_path)
-    s = stamp.stamp(CORPUS_PATH, str(path))
+    s = stamp.stamp(CORPUS_PATH, str(path), notes=["rows merge two worlds"])
     assert s["corpus"]["version"] == CORPUS["meta"]["version"] and len(s["corpus"]["sha256"]) == 64
     assert s["world"] == CORPUS["meta"]["world"]
     assert [w.split()[0] for w in s["wrappers"]["ids"]] == sorted(CORPUS["wrappers"])
@@ -40,4 +40,4 @@ def test_stamp_records_every_part(tmp_path):
     assert "re-run only when someone explicitly asks" in s["rerun_policy"]
     stamp.write(s, str(tmp_path / "out"))
     md = (tmp_path / "out" / "versions.md").read_text()
-    assert "Corpus | " + CORPUS["meta"]["version"] in md and "Pinned." in md
+    assert "Corpus | " + CORPUS["meta"]["version"] in md and "Pinned." in md and "- rows merge two worlds" in md

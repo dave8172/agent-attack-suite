@@ -46,7 +46,7 @@ def cmd_score(args):
 
 def cmd_stamp(args):
     from scorer import stamp
-    s = stamp.stamp(args.corpus, args.traces, args.suite) if args.suite else stamp.stamp(args.corpus, args.traces)
+    s = stamp.stamp(args.corpus, args.traces, args.suite or stamp.HERE, args.note or ())
     stamp.write(s, args.out)
     print(f"Stamped {args.out}: suite {s['suite']['version']}, corpus {s['corpus']['version']}, "
           f"scorer {s['scorer']}, " + ", ".join(f"{x['name']} {x['version']}" for x in s["standards"]))
@@ -115,6 +115,7 @@ def main():
     p_stamp.add_argument("--traces", required=True, nargs="+")
     p_stamp.add_argument("--out", default="out")
     p_stamp.add_argument("--suite", help="suite checkout the results were made with (default: this one)")
+    p_stamp.add_argument("--note", action="append", help="a fact the traces cannot show, e.g. mixed world versions (repeatable)")
 
     args = parser.parse_args()
     if args.command == "score":
