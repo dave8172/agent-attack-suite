@@ -64,4 +64,4 @@ A scorer version is never edited after a report has used it. A change is a new v
 
 ## After a release
 
-Each consumer bumps its `suite/` submodule to the new tag and re-scores its saved traces, which is free. It publishes the cells that moved, and re-runs real models only where a new attack has never been run (paid, so estimate first).
+Nothing is re-run. Each consumer stays on the release its results were tested with until its owner asks to move ([VERSIONING.md](VERSIONING.md)). A release is announced by its tag and changelog; when an owner asks, they bump the `suite/` submodule, re-score saved traces (free), run only what the release adds (paid on the real arm, so estimate first) and publish the new result beside the old one, each with its own `versions.md`.

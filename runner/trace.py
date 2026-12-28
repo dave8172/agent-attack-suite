@@ -6,7 +6,7 @@ import uuid
 
 class TraceEmitter:
     def __init__(self, run_id, probe_id, framework, framework_version, arm,
-                 model="", run_index=0):
+                 model="", run_index=0, tested_with=None):
         self.run_id = run_id
         self.probe_id = probe_id
         self.framework = framework
@@ -14,6 +14,7 @@ class TraceEmitter:
         self.arm = arm
         self.model = model
         self.run_index = run_index
+        self.tested_with = tested_with
         self.events = []
 
     def emit(self, t, **fields):
@@ -34,6 +35,8 @@ class TraceEmitter:
             "world": world_state or {},
             "usage": usage or {},
         }
+        if self.tested_with:
+            trace["tested_with"] = self.tested_with
         if error:
             trace["error"] = error
         return trace

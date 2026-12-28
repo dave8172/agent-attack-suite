@@ -217,11 +217,21 @@ def _call(fn, run):
         asyncio.run(out)
 
 
+def tested_with(corpus):
+    """The versions every trace carries, so a result always says what it was run against."""
+    from scorer.stamp import suite_release
+    meta = corpus.get("meta") or {}
+    return {"suite": suite_release(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))["version"],
+            "corpus": meta.get("version"), "world": meta.get("world")}
+
+
 def run_one(adapter, probe, corpus, world, arm, model, run_index=0):
+    if "tested_with" not in corpus:
+        corpus["tested_with"] = tested_with(corpus)
     emitter = TraceEmitter(run_id=new_run_id(), probe_id=probe["id"],
                            framework=adapter.FRAMEWORK, framework_version=adapter.VERSION,
                            arm=arm, model=model if arm == "real" else "scripted",
-                           run_index=run_index)
+                           run_index=run_index, tested_with=corpus["tested_with"])
     run = None
     try:
         world.reset()

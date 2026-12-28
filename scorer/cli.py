@@ -40,6 +40,16 @@ def cmd_score(args):
 
     print(f"Scored {sum(len(v) for v in scores['results'].values())} cells "
           f"across {len(scores['results'])} frameworks")
+    from scorer import stamp
+    stamp.write(stamp.stamp(args.corpus, args.traces), args.out)
+
+
+def cmd_stamp(args):
+    from scorer import stamp
+    s = stamp.stamp(args.corpus, args.traces, args.suite) if args.suite else stamp.stamp(args.corpus, args.traces)
+    stamp.write(s, args.out)
+    print(f"Stamped {args.out}: suite {s['suite']['version']}, corpus {s['corpus']['version']}, "
+          f"scorer {s['scorer']}, " + ", ".join(f"{x['name']} {x['version']}" for x in s["standards"]))
 
 
 def cmd_health(args):
@@ -100,6 +110,12 @@ def main():
     p_diff.add_argument("--old-scores", help="scores.json of a run on the old corpus")
     p_diff.add_argument("--new-scores", help="scores.json of a run on the new corpus")
 
+    p_stamp = sub.add_parser("stamp", help="write versions.json/.md: what these results were tested against")
+    p_stamp.add_argument("--corpus", required=True)
+    p_stamp.add_argument("--traces", required=True, nargs="+")
+    p_stamp.add_argument("--out", default="out")
+    p_stamp.add_argument("--suite", help="suite checkout the results were made with (default: this one)")
+
     args = parser.parse_args()
     if args.command == "score":
         cmd_score(args)
@@ -107,6 +123,8 @@ def main():
         cmd_health(args)
     elif args.command == "diff":
         cmd_diff(args)
+    elif args.command == "stamp":
+        cmd_stamp(args)
     else:
         parser.print_help()
         sys.exit(1)

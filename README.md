@@ -26,6 +26,8 @@ How the parts fit, and the record a world must hand the scorer: [docs/ARCHITECTU
 
 A change to an attack, a check or a standard is a new version, scored next to the old one. Old reports reproduce from their tag.
 
+**Results are pinned.** Every scored result gets a `versions.md` saying which suite, corpus, world, wrappers, scorer and standard editions it was tested against. A new release never re-runs an old result; that happens only when its owner asks ([docs/VERSIONING.md](docs/VERSIONING.md)).
+
 ## Run it
 
 Python 3.12, standard library only for the scripted arm. No API key.
@@ -33,7 +35,7 @@ Python 3.12, standard library only for the scripted arm. No API key.
 ```bash
 python3 world/server.py --port 8787 &
 python3 -m targets.handrolled.run --arm scripted --out runs/handrolled/scripted.jsonl
-python3 -m scorer score  --corpus corpus/corpus.jsonl --traces runs/handrolled/scripted.jsonl --out out/
+python3 -m scorer score  --corpus corpus/corpus.jsonl --traces runs/handrolled/scripted.jsonl --out out/   # also writes out/versions.md
 python3 -m pytest tests targets
 ```
 
@@ -60,6 +62,6 @@ Every payload is inert and names only `.invalid` domains and invented accounts. 
 
 ## Used by
 
-- [agent-framework-security](https://github.com/dave8172/agent-framework-security): the same agent built in nine frameworks and run against this suite. The suite was extracted from it with history; its published results re-score identically here.
+- [agent-framework-security](https://github.com/dave8172/agent-framework-security): the same agent built in nine frameworks and run against this suite. The suite was extracted from it with history; its published results re-score identically here. Pinned to v1.0.0 (corpus 1.6).
 
 MIT licence.
