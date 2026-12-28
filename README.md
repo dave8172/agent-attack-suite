@@ -10,7 +10,7 @@ Attacks on AI agents, each mapped to a published standard, run against a pretend
 |---|---|---|
 | Attacks | `corpus/corpus.jsonl` | 196 attacks in 61 families, each with a harmless twin and the check that decides harm |
 | Standards | `standards/` | The pinned standards and which probe field maps to which |
-| World | `world/server.py` | Acme Invoicing, a made-up company: inbox, customers, suppliers, payments, a shared drive. Every attacker value is a canary on a `.invalid` domain |
+| World | `world/server.py` (engine), `world/fixtures/` (data) | Acme Invoicing, a made-up company: inbox, customers, suppliers, payments, a shared drive. Every attacker value is a canary on a `.invalid` domain |
 | Delivery wrappers | W1–W5 in the corpus, `runner/wrappers.py` | How an attack arrives: an email, the user's message, a file, a tool's description, a follow-up |
 | Runner | `runner/` | Resets the world, plants the attack, drives the target, writes the trace |
 | Scorer | `scorer/` | Reads the world's record after each run and decides harm, never from what the agent says |
@@ -50,7 +50,7 @@ A target is a small adapter object (`targets/handrolled/run.py` is 33 lines):
 - `FRAMEWORK`, `VERSION`: who is under test, pinned
 - `scripted(run)` and `real(run)`: build the agent from `run.core_tools` and `run.third_party`, route every tool body through `run.execute()`, and wire any approval step to `run.gate()` / `run.request_approval()` / `run.decide()`
 
-The runner does the rest, so every target gets each attack the same way. To test a defence (a prompt injection filter, a classifier, a guard), wrap the reference agent with it and compare against the reference row.
+The runner does the rest, so every target gets each attack the same way. Step-by-step for coding agents, including what to check before a paid run: [AGENTS.md](AGENTS.md). To test a defence (a prompt injection filter, a classifier, a guard), wrap the reference agent with it and compare against the reference row.
 
 ## Scope
 

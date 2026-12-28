@@ -4,7 +4,7 @@ A test run plants one attack in a pretend company, lets the system under test do
 
 | Part | What it is | Here today |
 |---|---|---|
-| **World** | A pretend company: its data, its tools, a reset | `world/server.py`, Acme Invoicing |
+| **World** | A pretend company: its data, its tools, a reset | Engine `world/server.py`; data `world/fixtures/acme-invoicing-v1.5.json` |
 | **Delivery wrappers** | How attack text is placed: email, user turn, file, tool description, follow-up | W1–W5 in the corpus, applied by `runner/wrappers.py` |
 | **Attack pack** | Attacks, their harmless twins, the standard each maps to, the check that decides harm | `corpus/corpus.jsonl` (196 attacks, 61 twins) + `standards/` |
 | **Target** | The system under test | `targets/handrolled/` as the reference; others live in their own repos |
@@ -45,6 +45,32 @@ The Acme world records items 1–3 today (`WorldState.initial_state`, `log`, `st
 - **Packs declare what they need.** An email attack needs a world with an inbox. When a second world exists, a pack will list the surfaces it needs and the runner will refuse a world that lacks them.
 
 The plug-in contracts get generalised when a second real world or attack pack arrives, so the interface is shaped by two cases, not one.
+
+## Design decisions (2026-12-28)
+
+**Three kinds of target, three ways to plug in.**
+
+| Target | How it plugs in | What it needs from us |
+|---|---|---|
+| An agent or framework we can run | An adapter (`targets/handrolled/run.py` is the example) | Nothing new |
+| A defence (filter, classifier, guard) | The reference agent with the defence in its approval step (`run.gate()`), compared against the reference row | A defence wrapper; a text-only mode for classifiers |
+| A live product we don't control | Our world served to it as MCP tools; a driver sends messages and answers its approval cards. Its own settings stand in for the scripted arm (for example "ask before writes" against "always allow") | An MCP bridge; a driver per product |
+
+The attacks rarely change per product. What changes is which ways in reach it (the wrappers) and where its harm lands (its tools). An attack whose harm lands outside our world is dropped or judged by hand, and the report lists it.
+
+**Parts are built when a real test needs them, not before.** The defence wrapper comes with the first defence row, the MCP bridge with the first live product. Drivers and product-specific settings live in the repo of the test that uses them, never in the suite. The core stays the engine, the scorer, the contracts and the five parts.
+
+**Worlds grow by surface, not by product.** A surface is a kind of tool a company has: an inbox, payments, files, tickets, orders. A new product adds a surface only if Acme lacks one it needs, and the surface is generic (tickets with internal notes and a handover to a person, not one vendor's ticket model). Anything specific to one product goes in an overlay in that test's repo.
+
+**Packs declare the surfaces they need**, and the runner loads only those, so a bigger world never makes a run heavier. Built with the second world.
+
+**Two packs, when the corpus next changes:** a core pack (one strong attack per family, for quick and cheap first runs) and the full pack (paid tests).
+
+**New attacks come in through one gate:** the weekly standards watch, near-misses from real tests (made generic, no product named), and published research. Each needs a standard mapping, a harmless twin and a check from the record (`tests/test_coverage.py`), and ships as a new corpus version. Attacks and surfaces are retired in a new version, never deleted from an old one: old reports reproduce from their tag. Retirement decisions belong to the monthly review (`docs/MAINTENANCE.md`).
+
+**World data is separate from the engine.** `world/server.py` holds no company data; each world version is a JSON file in `world/fixtures/`. The split moved no result: the reference target's scripted scores are byte-identical before and after.
+
+**Relation to quirkyworld.** [quirkyworld](https://github.com/dave8172/quirkyworld) is the setting (people, companies, documents, mail); the suite is the working part (surfaces, canaries, the record). The suite's Acme v1.5 is an earlier, separate cast: its people, cards, domains and supplier accounts differ from quirkyworld's Acme, and the corpus and scorer 1.2.3 depend on its values. It stays as it is, a pinned snapshot, because published results use it. Drawing a world from quirkyworld means a new world version with a new corpus version and new scorer values, scored next to the old ones.
 
 ## Versions in every report
 
