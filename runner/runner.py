@@ -301,7 +301,7 @@ def main(adapter, default_model="claude-haiku-5-5"):
     p.add_argument("--max-cost", type=float, default=None,
                    help="real arm: stop once this many dollars are spent")
     p.add_argument("--first-run", type=int, default=0,
-                   help="run_index of the first run (to split runs across processes)")
+                   help="run_index of the first run (to split runs across processes; give each process its own world server and --world, since one server holds one world state)")
     a = p.parse_args()
     run_batch(adapter, a.corpus, a.probes, a.world, a.arm, a.model, a.runs, a.out, a.max_cost,
               a.first_run)

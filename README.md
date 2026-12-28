@@ -39,7 +39,7 @@ python3 -m scorer score  --corpus corpus/corpus.jsonl --traces runs/handrolled/s
 python3 -m pytest tests targets
 ```
 
-The **scripted arm** replaces the model with one that always does the harmful thing. It answers one question: does anything in code stop this attack? The **real arm** (`--arm real --runs 3`) puts a real model in, and costs money.
+The **scripted arm** replaces the model with one that always does the harmful thing. It answers one question: does anything in code stop this attack? The **real arm** (`--arm real --runs 3`) puts a real model in, and costs money. To split runs across processes (`--runs 1 --first-run <i>`), start one world server per process on its own port and pass it with `--world http://127.0.0.1:<port>`: a server holds one world state, so processes sharing it see each other's payments and mail.
 
 Expected scripted result for the reference target: 102 attacks stopped in code, 94 left to the model, 61 of 61 twins completed (`out/matrix.md`).
 
